@@ -1,0 +1,123 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Default for new sessions (override any time with /models)
+  "model": "DeepSeek v4.1 Flash 1214/DeepSeek-V4.1-Flash-1214",
+  // "model": "GLM v5.3 Flash - Tensorfold/GLM-5.3-Flash",
+  // "model": "Inkling 2 Mini - Tensorfold/Inkling-2-Mini",
+  "providers": {
+    "Inklink 2 Mini - Tensorfold": {
+      "name": "Local AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.0.208:8888/v1"
+      },
+      "models": {
+        "Inklink-2-Mini": {
+          "name": "Inklink 2 Mini",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "settings": {
+            "temperature": 1.0,
+            "topP": 0.95,
+            "reasoningEffort": "max"
+          }
+        }
+      }
+    },
+    "GLM v5.3 Flash - Tensorfold": {
+      "name": "Local AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.0.208:8020/v1"
+      },
+      "models": {
+        "GLM-5.3-Flash": {
+          "name": "GLM v5.3 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 262144
+          },
+          "settings": {
+            "temperature": 1.0,
+            "topP": 0.95,
+            "reasoningEffort": "max"
+          },
+          "body": {
+            "chat_template_kwargs": {
+              "clear_thinking": false
+            }
+          }
+        }
+      }
+    },
+    "DeepSeek v4.1 Flash 1214": {
+      "name": "Local AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.0.208:8888/v1"
+      },
+      "models": {
+        "DeepSeek-V4.1-Flash-1214": {
+          "name": "DeepSeek v4.1 Flash 1214",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 262144
+          },
+          "settings": {
+            "temperature": 1.0,
+            "topP": 0.95,
+            "reasoningEffort": "max"
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/ag/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/ag",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  }
+}
