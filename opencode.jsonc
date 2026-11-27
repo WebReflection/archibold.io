@@ -1,0 +1,107 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Default for new sessions (override any time with /models)
+  // "model": "Inkling 2 Mini - Tensorfold/Inkling-2-Mini",
+  // "model": "GLM v5.3 Flash - Tensorfold/GLM-5.3-Flash",
+  "model": "DeepSeek v4.1 Flash - Tensorfold/DeepSeek-V4.1-Flash-1017",
+  "providers": {
+    "Inkling 2 Mini - Tensorfold": {
+      "name": "Local AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.178.148:8888/v1"
+      },
+      "models": {
+        "Inkling-2-Mini": {
+          "name": "Inkling 2 Mini",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 262144,
+            "output": 32768
+          },
+          "settings": {
+            "temperature": 1.0,
+            "topP": 0.95,
+            "reasoningEffort": "max"
+          }
+        }
+      }
+    },
+    "GLM v5.3 Flash - Tensorfold": {
+      "name": "Local AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.178.148:8020/v1"
+      },
+      "models": {
+        "GLM-5.3-Flash": {
+          "name": "GLM v5.3 Flash",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 393216
+          },
+          "settings": {
+            "temperature": 1.0,
+            "topP": 0.95,
+            "reasoningEffort": "max"
+          },
+          "body": {
+            "chat_template_kwargs": {
+              "clear_thinking": false
+            }
+          }
+        }
+      }
+    },
+    "DeepSeek v4.1 Flash - Tensorfold": {
+      "name": "Local AI",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://192.168.178.148:8888/v1"
+      },
+      "models": {
+        "DeepSeek-V4.1-Flash-1017": {
+          "name": "DeepSeek v4.1 Flash 1017",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 393216
+          },
+          "settings": {
+            "temperature": 1.0,
+            "topP": 0.95,
+            "reasoningEffort": "max"
+          }
+        }
+      }
+    }
+  }
+}
